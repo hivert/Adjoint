@@ -192,7 +192,7 @@ Finaly the following useful notion are defined:
 From HB Require Import structures.
 From mathcomp Require Import ssreflect ssrfun ssrbool eqtype choice.
 From mathcomp Require Import ssrnat seq bigop.
-From mathcomp Require Import ssralg ssrint finmap multiset.
+From mathcomp Require Import monoid ssralg ssrint finmap multiset.
 
 Require Import category msetcompl algcompl.
 
@@ -839,6 +839,10 @@ Proof. exact: (functor_ext (eq := fun=> _)). Qed.
 
 (* Monoid ************************************************************)
 
+Local Notation monmorphism := monoid.monoid_morphism.
+
+Fact idfun_is_monmorphism (a : monoidType) : monmorphism (@idfun a).
+Proof. by []. Qed.
 Fact comp_is_monmorphism_fun (a b c : monoidType) (f : a -> b) (g : b -> c) :
   monmorphism f -> monmorphism g -> monmorphism (g \o f).
 Proof. by move=> fM gM; split => [|x y]; rewrite /= fM gM. Qed.
@@ -847,10 +851,11 @@ HB.instance Definition _ :=
     monmorphism idfun_is_monmorphism comp_is_monmorphism_fun.
 Definition Monoids : category := monoidType.
 #[warning="-uniform-inheritance"]
-Coercion mmorphism_of_Monoids a b (f : {hom[Monoids] a -> b}) : {mmorphism a -> b} :=
-  HB.pack (Hom.sort f) (isMonMorphism.Build _ _ _ (isHom_inhom f)).
+Coercion mmorphism_of_Monoids a b (f : {hom[Monoids] a -> b}) :
+  UMagmaMorphism.type a b :=
+  HB.pack (Hom.sort f) (isUMagmaMorphism.Build _ _ _ (isHom_inhom f)).
 Lemma mmorphism_of_MonoidsE a b (f : {hom[Monoids] a -> b}) :
-  [the {mmorphism a -> b} of @mmorphism_of_Monoids a b f] = f :> (_ -> _).
+  [the UMagmaMorphism.type a b of @mmorphism_of_Monoids a b f] = f :> (_ -> _).
 Proof. by []. Qed.
 
 Module ForgetMonoids_to_Sets.
@@ -872,8 +877,6 @@ Lemma forget_Monoids_to_SetsE a b (f : {hom[Monoids] a -> b}) :
   forget_Monoids_to_Sets # f = f :> (_ -> _).
 Proof. by []. Qed.
 
-Local Open Scope monoid_scope.
-
 
 Definition FreeMonoid_obj (a : Sets) := seq a.
 HB.instance Definition _ (a : Sets) := Choice.on (FreeMonoid_obj a).
@@ -885,9 +888,9 @@ Notation "{ 'freemon' T }" := (FreeMonoid_obj T)
 Notation "[fmon x ]" := ([:: x] : {freemon _})
                         (at level 0, format "[fmon  x ]").
 
-Lemma freemon1 (a : Sets) : (1%M : {freemon a}) = [::] :> seq a.
+Lemma freemon1 (a : Sets) : (1%g : {freemon a}) = [::] :> seq a.
 Proof. by []. Qed.
-Lemma freemonE (a : Sets) (x : {freemon a}) : \prod_(i <- x) [fmon i] = x.
+Lemma freemonE (a : Sets) (x : {freemon a}) : (\prod_(i <- x) [fmon i] = x)%g.
 Proof. by elim: x => [|s s0 {2}<-]; rewrite ?big_nil // big_cons [LHS]cat1s. Qed.
 
 Section FreeMonoid.
@@ -900,7 +903,7 @@ Definition FreeMonoid_mor (m : {freemon a}) : {freemon b} :=
 Lemma FreeMonoid_mor1 x : FreeMonoid_mor [fmon x] = [fmon f x].
 Proof. by []. Qed.
 Lemma FreeMonoid_morE (s : {freemon a}) :
-  FreeMonoid_mor s = \prod_(i <- s) [fmon f i].
+  FreeMonoid_mor s = (\prod_(i <- s) [fmon f i])%g.
 Proof. by rewrite /FreeMonoid_mor -[LHS]freemonE big_map. Qed.
 Lemma FreeMonoid_mor_monmorphism : monmorphism FreeMonoid_mor.
 Proof. by rewrite /FreeMonoid_mor; split => [// | /= x y]; rewrite map_cat. Qed.
@@ -947,7 +950,7 @@ Definition eps : FreeMonoid \O forget_Monoids_to_Sets ~~> FId := eps_fun.
 Fact eps_natural : naturality (FreeMonoid \O forget_Monoids_to_Sets) FId eps.
 Proof.
 move=> /= a b h x /=.
-rewrite -!mmorphism_of_MonoidsE [LHS]mmorph_prod /=.
+rewrite -!mmorphism_of_MonoidsE [LHS]gmulf_prod /=.
 by rewrite FIdf /eps_fun /= /FreeMonoid_mor big_map.
 Qed.
 HB.instance Definition _ :=
@@ -961,7 +964,7 @@ rewrite -!mmorphism_of_MonoidsE /= /eps_fun /FreeMonoid_mor.
 by rewrite big_map -[RHS]freemonE.
 Qed.
 Fact triR : TriangularLaws.right eta eps.
-Proof. by move=> /= M m; rewrite /= /eps_fun big_cons big_nil mulm1. Qed.
+Proof. by move=> /= M m; rewrite /= /eps_fun big_cons big_nil mulg1. Qed.
 
 Definition adjoint : FreeMonoid -| forget_Monoids_to_Sets
   := AdjointFunctors.mk triL triR.
@@ -999,10 +1002,10 @@ HB.instance Definition _ :=
 Definition ComMonoids : category := comMonoidType.
 #[warning="-uniform-inheritance"]
 Coercion mmorphism_of_ComMonoids a b (f : {hom[ComMonoids] a -> b}) :
-  {mmorphism a -> b} :=
-  HB.pack (Hom.sort f) (isMonMorphism.Build _ _ _ (isHom_inhom f)).
+  UMagmaMorphism.type a b :=
+  HB.pack (Hom.sort f) (isUMagmaMorphism.Build _ _ _ (isHom_inhom f)).
 Lemma mmorphism_of_ComMonoidsE a b (f : {hom[ComMonoids] a -> b}) :
-  [the {mmorphism a -> b} of @mmorphism_of_ComMonoids a b f] = f :> (_ -> _).
+  [the UMagmaMorphism.type a b of @mmorphism_of_ComMonoids a b f] = f :> (_ -> _).
 Proof. by []. Qed.
 
 Module ForgetComMonoids_to_Monoids.
@@ -1050,25 +1053,25 @@ Local Notation nmodM := (NModule_of_ComMonoidT M).
 HB.instance Definition _ :=
   Choice.copy nmodM (can_type (@nmod_of_cmon_invK M)).
 
-Let zeronm := @nmod_of_cmon M 1%M.
+Let zeronm := @nmod_of_cmon M 1%g.
 Let addnm (x y : nmodM) :=
-  nmod_of_cmon (nmod_of_cmon_inv x * nmod_of_cmon_inv y).
+  nmod_of_cmon (nmod_of_cmon_inv x * nmod_of_cmon_inv y)%g.
 Fact addnmA : associative addnm.
-Proof. by move=> x y z; rewrite /addnm !nmod_of_cmonK mulmA. Qed.
+Proof. by move=> x y z; rewrite /addnm !nmod_of_cmonK mulgA. Qed.
 Fact addnmC : commutative addnm.
 Proof. by move=> x y; rewrite /addnm mulmC. Qed.
 Fact add0nm : left_id zeronm addnm.
 Proof.
 move=> x.
-by rewrite /addnm /zeronm nmod_of_cmonK mul1m nmod_of_cmon_invK.
+by rewrite /addnm /zeronm nmod_of_cmonK mul1g nmod_of_cmon_invK.
 Qed.
 HB.instance Definition _ := GRing.isNmodule.Build nmodM addnmA addnmC add0nm.
 Definition NMod_of_CMon_obj : NModules := nmodM.
 
-Lemma nmod_of_cmon1 : nmod_of_cmon 1 = 0%R:> nmodM.
+Lemma nmod_of_cmon1 : nmod_of_cmon 1%g = 0%R:> nmodM.
 Proof. by []. Qed.
 Lemma nmod_of_cmonM :
-  {morph @nmod_of_cmon M : x y / (x * y)%M >-> (x + y)%R}.
+  {morph @nmod_of_cmon M : x y / (x * y)%g >-> (x + y)%R}.
 Proof. by move=> x y; rewrite /GRing.add /= /addnm !nmod_of_cmonK. Qed.
 Definition nmod_of_cmon_prod :=
   big_morph _ nmod_of_cmonM nmod_of_cmon1.
@@ -1084,8 +1087,8 @@ Let nmod_of_cmon_mor : (NMod_of_CMon_obj M) -> (NMod_of_CMon_obj N) :=
 Fact nmod_of_cmon_mor_nmod_morphism : nmod_morphism nmod_of_cmon_mor.
 Proof.
 rewrite /nmod_of_cmon_mor; split => /= [|x y /=].
-  by rewrite -nmod_of_cmon1 -(mmorphism_of_ComMonoidsE f) mmorph1.
-by rewrite -nmod_of_cmonM -(mmorphism_of_ComMonoidsE f) -mmorphM.
+  by rewrite -nmod_of_cmon1 -(mmorphism_of_ComMonoidsE f) gmulf1.
+by rewrite -nmod_of_cmonM -(mmorphism_of_ComMonoidsE f) -gmulfM.
 Qed.
 HB.instance Definition _ :=
   isHom.Build NModules (NMod_of_CMon_obj M) (NMod_of_CMon_obj N)
@@ -1143,10 +1146,10 @@ Qed.
 HB.instance Definition _ := isComMonoid.Build cmonM mulcmA mulcmC mul1cm.
 Definition CMon_of_NMod_obj : ComMonoids := cmonM.
 
-Lemma cmon_of_nmod0 : cmon_of_nmod 0%R = 1%M:> cmonM.
+Lemma cmon_of_nmod0 : cmon_of_nmod 0%R = 1%g:> cmonM.
 Proof. by []. Qed.
 Lemma cmon_of_nmodD :
-  {morph @cmon_of_nmod M : x y / (x + y)%R >-> (x * y)%M}.
+  {morph @cmon_of_nmod M : x y / (x + y)%R >-> (x * y)%g}.
 Proof. by move=> x y; rewrite /mul /= /mulcm !cmon_of_nmodK. Qed.
 Definition cmon_of_nmod_sum :=
   big_morph _ cmon_of_nmodD cmon_of_nmod0.
@@ -1536,11 +1539,11 @@ Section FreeComMonoidTheory.
 Variable (A : Sets).
 Implicit Types (m n : {freecmon A}).
 
-Lemma freecmon1E m : (1%M : {freecmon A}) = [::] :> seq A.
+Lemma freecmon1E m : (1%g : {freecmon A}) = [::] :> seq A.
 Proof.
 by rewrite /enum_freecmon -cmon_of_nmod0 cmon_of_nmodK enum_mset0.
 Qed.
-Lemma freecmonE m : (\prod_(i <- m) cmon_gen i)%M = m.
+Lemma freecmonE m : (\prod_(i <- m) cmon_gen i)%g = m.
 Proof.
 have:= congr1 (@cmon_of_nmod _) (msetE (cmon_of_nmod_inv m)).
 by rewrite cmon_of_nmod_invK cmon_of_nmod_sum => {2}<-.
@@ -1639,8 +1642,6 @@ by rewrite /AdjointFunctors.hom_iso /= !HCompId /= !HIdComp /=.
 Qed.
 
 End UniversalProperty.
-
-Local Close Scope monoid_scope.
 
 
 Local Open Scope ring_scope.
@@ -1932,7 +1933,7 @@ Module ForgetSemiRings_to_Monoids.
 
 HB.instance Definition _ (R S : pzSemiRingType) (f : {rmorphism R -> S}) :=
   @isHom.Build Monoids (multMon R : Monoids) (multMon S : Monoids)
-    (multMon_mor f : (_ : Monoids) -> _) (multMon_mor_monmorphism f).
+    (multMon_mor f : (_ : Monoids) -> _) (multMon_mor_monoid_morphism f).
 Definition multMon_obj (R : SemiRings) : Monoids := multMon R.
 Fact multMon_ext : FunctorLaws.ext (C := SemiRings) multMon_mor.
 Proof. by move=> /= a b f g eq y; rewrite /= /multMon_mor /= eq. Qed.
@@ -1952,7 +1953,7 @@ Definition multComMon_mor (R S : ComSemiRings) (f : {hom[ComSemiRings] R -> S})
 HB.instance Definition _ (R S : ComSemiRings) (f : {hom[ComSemiRings] R -> S}) :=
   @isHom.Build ComMonoids (multMon R : ComMonoids) (multMon S : ComMonoids)
     (multComMon_mor f)
-    (multMon_mor_monmorphism (rmorph_of_ComSemiRing f)).
+    (multMon_mor_monoid_morphism (rmorph_of_ComSemiRing f)).
 Fact multComMon_ext : FunctorLaws.ext multComMon_mor.
 Proof. by move=> /= a b f g eq; exact: multMon_ext. Qed.
 Fact multComMon_id : FunctorLaws.id multComMon_mor.
@@ -2027,8 +2028,6 @@ HB.instance Definition _ :=
     transf_from_multmon transf_from_multmon_natural.
 
 
-Local Open Scope monoid_scope.
-
 (* Adjunction Free L-modules -| forget Algebras -> Monoids *)
 Definition MonoidAlgebraT (R : Rings) (M : Monoids) := {freemod R[M]}.
 Notation "{ 'monalg' R [ T ] }" := (MonoidAlgebraT R T)
@@ -2040,16 +2039,16 @@ Section MonoidAlgebra.
 Variable (R : Rings) (M : Monoids).
 Implicit Types (r s : R) (a b c : M) (x y z : {monalg R[M]}).
 
-Definition one_ma : {monalg R[M]} := [fm / 1 |-> 1].
+Definition one_ma : {monalg R[M]} := [fm / 1 |-> 1]%g.
 Definition mul_mma a : {hom[LModules R] {monalg R[M]} -> {monalg R[M]}} :=
-  (@FreeLModule R) # [the {hom[Sets] M -> M} of *%M a].
+  (@FreeLModule R) # [the {hom[Sets] M -> M} of *%g a].
 Lemma mul_mma_comp a b : mul_mma b \@ mul_mma a =m= mul_mma (b * a).
 Proof.
 rewrite /mul_mma -(functor_o (FreeLModule R)).
 apply: (functor_ext_hom (FreeLModule R)).
-by move=> {}c /=; rewrite mulmA.
+by move=> {}c /=; rewrite mulgA.
 Qed.
-Lemma mul_mmacE a b r : mul_mma a [fm / b |-> r] = [fm / a * b |-> r].
+Lemma mul_mmacE a b r : mul_mma a [fm / b |-> r] = [fm / a * b |-> r]%g.
 Proof. by rewrite /mul_mma /= freelmod_morc. Qed.
 
 Let mul_mma_fun x a := mul_mma a x.
@@ -2060,7 +2059,7 @@ Proof. by rewrite /mul_mar univmap_FreeLModuleP /mul_mma_fun. Qed.
 
 Definition mul_ma x := mul_mar^~ x.
 Lemma mul_maccE a b r s :
-  mul_ma [fm / a |-> r] [fm / b |-> s] = [fm / a * b |-> r * s].
+  mul_ma [fm / a |-> r] [fm / b |-> s] = [fm / a * b |-> r * s]%g.
 Proof.
 rewrite /mul_ma -(fm1ZE _ r) -!linear_of_LmodE linearZ linear_of_LmodE.
 rewrite mul_mar1E mul_mmacE -(fm1ZE _ s) -(fm1ZE _ (r * s)).
@@ -2074,17 +2073,17 @@ rewrite [RHS]compapp !mul_mar1E -[LHS]compapp -[RHS]compapp.
 apply: (FreeLModuleE (g := mul_mar _ \o _)) => {y} b.
 rewrite [LHS]compapp [RHS]compapp mul_mmacE !mul_mar1E -[LHS]compapp.
 apply: (FreeLModuleE (f := mul_mma _ \o _)) => {z} c.
-by rewrite [LHS]compapp !mul_mmacE mulmA.
+by rewrite [LHS]compapp !mul_mmacE mulgA.
 Qed.
 Fact mul_1ma : left_id one_ma mul_ma.
 Proof.
 rewrite /mul_ma /one_ma => x.
 rewrite mul_mar1E; apply (FreeLModuleE (g := idfun)) => {x}a.
-by rewrite mul_mmacE mul1m.
+by rewrite mul_mmacE mul1g.
 Qed.
 Fact mul_ma1 : right_id one_ma mul_ma.
 rewrite /mul_ma /one_ma => x; apply (FreeLModuleE (g := idfun)) => {x}a.
-by rewrite mul_mar1E mul_mmacE mulm1.
+by rewrite mul_mar1E mul_mmacE mulg1.
 Qed.
 Fact mul_maDl : left_distributive mul_ma +%R.
 Proof. by rewrite /mul_ma => z y x; rewrite -!linear_of_LmodE linearD. Qed.
@@ -2103,7 +2102,7 @@ by rewrite -!linear_of_LmodE linearD.
 Qed.
 Fact one_ma_neq0 : one_ma != 0.
 Proof.
-apply/negP => /eqP/fsfunP/(_ 1).
+apply/negP => /eqP/fsfunP/(_ 1)%g.
 rewrite !fsfunE inE eqxx.
 have /[swap] -> := oner_eq0 R.
 by rewrite eqxx.
@@ -2138,28 +2137,28 @@ Implicit Types (r s : R) (a b c : M) (x y z : {monalg R[M]}).
 #[local] Notation "[ 'ma' / d ]" := ([fm / d] : {monalg R[M]})
   (at level 0, format "[ 'ma'  /  d ]") : ring_scope.
 
-Lemma onemaE : [ma / 1 |-> 1%R] = 1%R.
+Lemma onemaE : [ma / 1 |-> 1]%g = 1%R.
 Proof. by []. Qed.
 
 Lemma mulmacE a b r s :
-  ([ma / a |-> r] * [ma / b |-> s])%R = [ma / a * b |-> r * s].
+  ([ma / a |-> r] * [ma / b |-> s])%R = [ma / a * b |-> r * s]%g.
 Proof. by rewrite [LHS]/GRing.mul /= !mul_maccE. Qed.
 Lemma mulmaE a b :
-  ([ma / a |-> 1] * [ma / b |-> 1])%R = [ma / a * b |-> 1] :> {monalg R[M]}.
+  ([ma / a |-> 1] * [ma / b |-> 1])%R = [ma / a * b |-> 1]%g :> {monalg R[M]}.
 Proof. by rewrite mulmacE mulr1. Qed.
 Lemma prodmacE (I : Type) (f : I -> M) (g : I -> R) (s : seq I) :
-  [ma / \prod_(i <- s) f i |-> (\prod_(i <- s) g i)%R] =
+  [ma / \prod_(i <- s) f i |-> (\prod_(i <- s) g i)%R]%g =
     (\prod_(i <- s) [ma / f i |-> g i])%R :> {monalg R[M]}.
 Proof.
 elim: s => [| s0 s IHs]; first by rewrite !big_nil -onemaE.
 by rewrite !big_cons -mulmacE IHs.
 Qed.
 Lemma prodmaE (I : Type) (f : I -> M) (s : seq I) :
-  [ma / \prod_(i <- s) f i |-> 1] =
+  [ma / \prod_(i <- s) f i |-> 1]%g =
     (\prod_(i <- s) [ma / f i |-> 1])%R :> {monalg R[M]}.
 Proof. by have := prodmacE f (fun _=> 1%R) s; rewrite big1_eq. Qed.
 Lemma mulmaccC a b :
-  a * b = b * a -> @GRing.comm {monalg R[M]} [ma / a |-> 1] [ma / b |-> 1].
+  (a * b = b * a)%g -> @GRing.comm {monalg R[M]} [ma / a |-> 1] [ma / b |-> 1].
 Proof. by rewrite /GRing.comm => comm; rewrite !mulmacE comm. Qed.
 
 Lemma linear_maE (N : lmodType R) (f g : {linear {monalg R[M]} -> N}) :
@@ -2190,7 +2189,7 @@ Proof.
 rewrite /hom_MonoidLAlgebra; repeat split.
 - exact: isHom_inhom (univmap_FreeLModule hom_fun).
 - rewrite -!onemaE univmap_FreeLModuleP /hom_fun /=.
-  by rewrite -(mmorphism_of_MonoidsE f) mmorph1.
+  by rewrite -(mmorphism_of_MonoidsE f) gmulf1.
 move=> x y; rewrite -(fmE x) mulr_suml -!linear_of_LmodE !raddf_sum mulr_suml.
 apply eq_bigr => a _.
 rewrite -(fmE y) mulr_sumr !raddf_sum mulr_sumr; apply eq_bigr => b _.
@@ -2198,7 +2197,7 @@ rewrite mulmacE -(fm1ZE _ (x a)) -(fm1ZE _ (y b)) -(fm1ZE _ (_ * _)).
 rewrite [LHS]linearZ [X in _ = (X * _)%R]linearZ [X in _ = (_ * X)%R]linearZ.
 rewrite !linear_of_LmodE !univmap_FreeLModuleP /=.
 rewrite /hom_fun !fm1ZE mulmacE.
-by have /= -> := mmorphM f a b.
+by have /= -> := gmulfM (s := f) a b.
 Qed.
 HB.instance Definition _ :=
   @isHom.Build (LAlgebras R) {monalg R[M]} {monalg R[N]}
@@ -2512,7 +2511,7 @@ Section FreeAlgebraTheory.
 Variable (R : ComRings) (E : Sets).
 Implicit Types (x y : {freealg R[E]}).
 
-Lemma freealg1E : 1%R = [ma / 1%M |-> 1] :> {freealg R[E]}.
+Lemma freealg1E : 1%R = [ma / 1%g |-> 1] :> {freealg R[E]}.
 Proof. by []. Qed.
 Lemma freealgE x :
   \sum_(m <- finsupp x) x m *: \prod_(i <- m) falg_gen i = x.
@@ -2937,7 +2936,7 @@ Section FreeComAlgebraTheory.
 Variable (R : ComRings) (A : Sets).
 Implicit Types (x y : {freecalg R[A]}).
 
-Lemma freecalg1E : 1%R = [ma / 1%M |-> 1] :> {freecalg R[A]}.
+Lemma freecalg1E : 1%R = [ma / 1%g |-> 1] :> {freecalg R[A]}.
 Proof. by []. Qed.
 Lemma freecalgE x :
   \sum_(m <- finsupp x) x m *: \prod_(i <- enum_freecmon m) fcalg_gen R i = x.
