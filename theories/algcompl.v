@@ -32,8 +32,8 @@ HB.instance Definition _ := Monoid_hasCommutativeMul.Build V mulmC.
 HB.end.
 
 
-Record multMon (R : pzSemiRingType) := MkMultMon { multmonval : R }.
-Coercion to_multMon (R : pzSemiRingType) (x : R) := MkMultMon x.
+Record multMon (R : semiRingType) := MkMultMon { multmonval : R }.
+Coercion to_multMon (R : semiRingType) (x : R) := MkMultMon x.
 Lemma to_multMonK R : cancel (@MkMultMon R) (@multmonval R).
 Proof. by []. Qed.
 HB.instance Definition _ R := [isNew of multMon R for @multmonval R].
@@ -44,7 +44,7 @@ Module Monoid_of_SemiRing.
 
 Section CanonicalSR.
 
-Variable R : pzSemiRingType.
+Variable R : semiRingType.
 Implicit Type (x y : multMon R).
 
 Let one : multMon R := (1%R : R).
@@ -62,7 +62,7 @@ End CanonicalSR.
 
 Section CanonicalCSR.
 
-Variable R : comPzSemiRingType.
+Variable R : comSemiRingType.
 Implicit Type (x y : multMon R).
 
 Fact mulmC : commutative (@mul (multMon R)).
@@ -79,7 +79,7 @@ Abbreviation multMon R := (multMon R).
 
 Section Theory.
 
-Variable R : pzSemiRingType.
+Variable R : semiRingType.
 Implicit Type (x y : multMon R).
 
 Lemma monE : (1%R : multMon R) = (1%R : R). Proof. by []. Qed.
@@ -94,7 +94,7 @@ HB.export Monoid_of_SemiRing.Exports.
 
 Section Functoriality.
 
-Variable (R S : pzSemiRingType) (f : {rmorphism R -> S}).
+Variable (R S : semiRingType) (f : {rmorphism R -> S}).
 
 Definition multMon_mor (r : multMon R) : multMon S := to_multMon (f (val r)).
 Fact multMon_mor_monoid_morphism : monoid_morphism multMon_mor.

@@ -1938,7 +1938,7 @@ End HomRingFreeLModuleFunctor.
 (** HB incompatible Forgetful functor SemiRings -> Monoids *)
 Module ForgetSemiRings_to_Monoids.
 
-HB.instance Definition _ (R S : pzSemiRingType) (f : {rmorphism R -> S}) :=
+HB.instance Definition _ (R S : SemiRings) (f : {rmorphism R -> S}) :=
   @isHom.Build Monoids (multMon R : Monoids) (multMon S : Monoids)
     (multMon_mor f : (_ : Monoids) -> _) (multMon_mor_monoid_morphism f).
 Definition multMon_obj (R : SemiRings) : Monoids := multMon R.
