@@ -254,7 +254,7 @@ Definition functor : {functor NModules -> Sets} := forget.
 
 End ForgetNModules_to_Sets.
 
-Notation forget_NModules_to_Sets := ForgetNModules_to_Sets.functor.
+Abbreviation forget_NModules_to_Sets := ForgetNModules_to_Sets.functor.
 Lemma forget_NModules_to_SetsE a b (f : {hom[NModules] a -> b}) :
   forget_NModules_to_Sets # f = f :> (_ -> _).
 Proof. by []. Qed.
@@ -291,7 +291,7 @@ Definition functor : {functor ZModules -> NModules} := forget.
 
 End ForgetZModules_to_NModules.
 
-Notation forget_ZModules_to_NModules := ForgetZModules_to_NModules.functor.
+Abbreviation forget_ZModules_to_NModules := ForgetZModules_to_NModules.functor.
 Lemma forget_ZModules_to_NModulesE a b (f : {hom[ZModules] a -> b}) :
   forget_ZModules_to_NModules # f = f :> (_ -> _).
 Proof. by []. Qed.
@@ -345,7 +345,8 @@ Definition functor : {functor SemiRings -> NModules} := forget.
 
 End ForgetSemiRings_to_NModules.
 
-Notation forget_SemiRings_to_NModules := ForgetSemiRings_to_NModules.functor.
+Abbreviation forget_SemiRings_to_NModules :=
+  ForgetSemiRings_to_NModules.functor.
 Lemma forget_SemiRings_to_NModulesE a b (f : {hom[SemiRings] a -> b}) :
   forget_SemiRings_to_NModules # f = f :> (_ -> _).
 Proof. by []. Qed.
@@ -389,7 +390,7 @@ Definition functor : {functor Rings -> SemiRings} := forget.
 
 End ForgetRings_to_SemiRings.
 
-Notation forget_Rings_to_SemiRings := ForgetRings_to_SemiRings.functor.
+Abbreviation forget_Rings_to_SemiRings := ForgetRings_to_SemiRings.functor.
 Lemma forget_Rings_to_SemiRingsE a b (f : {hom[Rings] a -> b}) :
   forget_Rings_to_SemiRings # f = f :> (_ -> _).
 Proof. by []. Qed.
@@ -411,7 +412,7 @@ Definition functor : {functor Rings -> ZModules} := forget.
 
 End ForgetRings_to_ZModules.
 
-Notation forget_Rings_to_ZModules := ForgetRings_to_ZModules.functor.
+Abbreviation forget_Rings_to_ZModules := ForgetRings_to_ZModules.functor.
 Lemma forget_Rings_to_ZModulesE a b (f : {hom[Rings] a -> b}) :
   forget_Rings_to_ZModules # f = f :> (_ -> _).
 Proof. by []. Qed.
@@ -451,7 +452,7 @@ Definition functor : {functor ComSemiRings -> SemiRings} := forget.
 
 End ForgetComSemiRings_to_SemiRings.
 
-Notation forget_ComSemiRings_to_SemiRings :=
+Abbreviation forget_ComSemiRings_to_SemiRings :=
   ForgetComSemiRings_to_SemiRings.functor.
 Lemma forget_ComSemiRings_to_SemiRingsE a b (f : {hom[ComSemiRings] a -> b}) :
   forget_ComSemiRings_to_SemiRings # f = f :> (_ -> _).
@@ -496,7 +497,7 @@ Definition functor : {functor ComRings -> Rings} := forget.
 
 End ForgetComRings_to_Rings.
 
-Notation forget_ComRings_to_Rings := ForgetComRings_to_Rings.functor.
+Abbreviation forget_ComRings_to_Rings := ForgetComRings_to_Rings.functor.
 Lemma forget_ComRings_to_RingsE a b (f : {hom[ComRings] a -> b}) :
   forget_ComRings_to_Rings # f = f :> (_ -> _).
 Proof. by []. Qed.
@@ -529,7 +530,7 @@ Definition functor : {functor ComRings -> ComSemiRings} := forget.
 
 End ForgetComRings_to_ComSemiRings.
 
-Notation forget_ComRings_to_ComSemiRings :=
+Abbreviation forget_ComRings_to_ComSemiRings :=
   ForgetComRings_to_ComSemiRings.functor.
 Lemma forget_ComRings_to_ComSemiRingsE a b (f : {hom[ComRings] a -> b}) :
   forget_ComRings_to_ComSemiRings # f = f :> (_ -> _).
@@ -590,7 +591,7 @@ Definition functor R : {functor LModules R -> ZModules} := @forget R.
 
 End ForgetLModules_to_ZModules.
 
-Notation forget_LModules_to_ZModules := ForgetLModules_to_ZModules.functor.
+Abbreviation forget_LModules_to_ZModules := ForgetLModules_to_ZModules.functor.
 Lemma forget_LModules_to_ZModulesE R a b (f : {hom[LModules R] a -> b}) :
   forget_LModules_to_ZModules R # f = f :> (_ -> _).
 Proof. by []. Qed.
@@ -658,7 +659,8 @@ Definition functor R : {functor LAlgebras R -> LModules R} := @forget R.
 
 End ForgetLAlgebras_to_LModules.
 
-Notation forget_LAlgebras_to_LModules := ForgetLAlgebras_to_LModules.functor.
+Abbreviation forget_LAlgebras_to_LModules :=
+  ForgetLAlgebras_to_LModules.functor.
 Lemma forget_LAlgebras_to_LModulesE R a b (f : {hom[LAlgebras R] a -> b}) :
   forget_LAlgebras_to_LModules R # f = f :> (_ -> _).
 Proof. by []. Qed.
@@ -688,7 +690,7 @@ Definition functor R : {functor LAlgebras R -> Rings} := @forget R.
 
 End ForgetLAlgebras_to_Rings.
 
-Notation forget_LAlgebras_to_Rings := ForgetLAlgebras_to_Rings.functor.
+Abbreviation forget_LAlgebras_to_Rings := ForgetLAlgebras_to_Rings.functor.
 Lemma forget_LAlgebras_to_RingsE R a b (f : {hom[LAlgebras R] a -> b}) :
   forget_LAlgebras_to_Rings R # f = f :> (_ -> _).
 Proof. by []. Qed.
@@ -733,7 +735,8 @@ Definition functor R : {functor Algebras R -> LAlgebras R} := @forget R.
 
 End ForgetAlgebras_to_LAlgebras.
 
-Notation forget_Algebras_to_LAlgebras := ForgetAlgebras_to_LAlgebras.functor.
+Abbreviation forget_Algebras_to_LAlgebras :=
+  ForgetAlgebras_to_LAlgebras.functor.
 Lemma forget_Algebras_to_LAlgebrasE R a b (f : {hom[Algebras R] a -> b}) :
   forget_Algebras_to_LAlgebras R # f = f :> (_ -> _).
 Proof. by []. Qed.
@@ -778,7 +781,8 @@ Definition functor R : {functor ComAlgebras R -> Algebras R} := @forget R.
 
 End ForgetComAlgebras_to_Algebras.
 
-Notation forget_ComAlgebras_to_Algebras := ForgetComAlgebras_to_Algebras.functor.
+Abbreviation forget_ComAlgebras_to_Algebras :=
+  ForgetComAlgebras_to_Algebras.functor.
 Lemma forget_ComAlgebras_to_AlgebrasE R a b (f : {hom[ComAlgebras R] a -> b}) :
   forget_ComAlgebras_to_Algebras R # f = f :> (_ -> _).
 Proof. by []. Qed.
@@ -824,7 +828,7 @@ Definition functor R : {functor ComAlgebras R -> ComRings} := @forget R.
 
 End ForgetComAlgebras_to_ComRings.
 
-Notation forget_ComAlgebras_to_ComRings :=
+Abbreviation forget_ComAlgebras_to_ComRings :=
   ForgetComAlgebras_to_ComRings.functor.
 Lemma forget_ComAlgebras_to_ComRingsE R a b (f : {hom[ComAlgebras R] a -> b}) :
   forget_ComAlgebras_to_ComRings R # f = f :> (_ -> _).
@@ -839,7 +843,7 @@ Proof. exact: (functor_ext (eq := fun=> _)). Qed.
 
 (* Monoid ************************************************************)
 
-Local Notation monmorphism := monoid.monoid_morphism.
+Local Abbreviation monmorphism := monoid.monoid_morphism.
 
 Fact idfun_is_monmorphism (a : monoidType) : monmorphism (@idfun a).
 Proof. by []. Qed.
@@ -872,7 +876,7 @@ Definition functor : {functor Monoids -> Sets} := forget.
 
 End ForgetMonoids_to_Sets.
 
-Notation forget_Monoids_to_Sets := ForgetMonoids_to_Sets.functor.
+Abbreviation forget_Monoids_to_Sets := ForgetMonoids_to_Sets.functor.
 Lemma forget_Monoids_to_SetsE a b (f : {hom[Monoids] a -> b}) :
   forget_Monoids_to_Sets # f = f :> (_ -> _).
 Proof. by []. Qed.
@@ -940,7 +944,7 @@ HB.instance Definition _ :=
     (forget_Monoids_to_Sets \O FreeMonoid) eta eta_natural.
 
 Definition eps_fun T (m : (FreeMonoid \O forget_Monoids_to_Sets) T) : T :=
-      \prod_(i <- m : {freemon _}) i.
+      \prod_(i <- (m : {freemon _})) i.
 Fact eps_fun_monmorphism T : monmorphism (@eps_fun T).
 Proof. by rewrite /eps_fun; split => [|s t]; rewrite ?big_nil ?big_cat. Qed.
 HB.instance Definition _ T :=
@@ -971,7 +975,7 @@ Definition adjoint : FreeMonoid -| forget_Monoids_to_Sets
 
 End Adjoint.
 End FreeMonoidAdjoint.
-Notation adjoint_FreeMonoid_forget_to_Sets := FreeMonoidAdjoint.adjoint.
+Abbreviation adjoint_FreeMonoid_forget_to_Sets := FreeMonoidAdjoint.adjoint.
 
 Section UniversalProperty.
 
@@ -1023,7 +1027,8 @@ Definition functor : {functor ComMonoids -> Monoids} := forget.
 
 End ForgetComMonoids_to_Monoids.
 
-Notation forget_ComMonoids_to_Monoids := ForgetComMonoids_to_Monoids.functor.
+Abbreviation forget_ComMonoids_to_Monoids :=
+  ForgetComMonoids_to_Monoids.functor.
 Lemma forget_ComMonoids_to_MonoidsE a b (f : {hom[ComMonoids] a -> b}) :
   forget_ComMonoids_to_Monoids # f = f :> (_ -> _).
 Proof. by []. Qed.
@@ -1049,7 +1054,7 @@ Proof. by case. Qed.
 Section Defs.
 
 Variable M : ComMonoids.
-Local Notation nmodM := (NModule_of_ComMonoidT M).
+Local Abbreviation nmodM := (NModule_of_ComMonoidT M).
 HB.instance Definition _ :=
   Choice.copy nmodM (can_type (@nmod_of_cmon_invK M)).
 
@@ -1127,7 +1132,7 @@ Proof. by case. Qed.
 Section Defs.
 
 Variable M : NModules.
-Local Notation cmonM := (ComMonoid_of_NModuleT M).
+Local Abbreviation cmonM := (ComMonoid_of_NModuleT M).
 HB.instance Definition _ :=
   Choice.copy cmonM (can_type (@cmon_of_nmod_invK M)).
 
@@ -1196,8 +1201,8 @@ Lemma CM_id : CMon_of_NMod \O NMod_of_CMon =#= FId.
 
 Module EquivCatComMonoidNModule.
 
-Local Notation CM := (ComMonoid_of_NModule \O NModule_of_ComMonoid).
-Local Notation MC := (NModule_of_ComMonoid \O ComMonoid_of_NModule).
+Local Abbreviation CM := (ComMonoid_of_NModule \O NModule_of_ComMonoid).
+Local Abbreviation MC := (NModule_of_ComMonoid \O ComMonoid_of_NModule).
 
 (** Build natural isom *)
 Section IsoCM.
@@ -1350,10 +1355,10 @@ End Defs.
 
 End EquivCatComMonoidNModule.
 
-Notation equivalence_ComMonoids_NModules :=
+Abbreviation equivalence_ComMonoids_NModules :=
   EquivCatComMonoidNModule.equivalence_ComMonoids_NModules.
-Notation adjoint_ComMonoid_NModule := EquivCatComMonoidNModule.compCM.
-Notation adjoint_NModule_ComMonoid := EquivCatComMonoidNModule.compMC.
+Abbreviation adjoint_ComMonoid_NModule := EquivCatComMonoidNModule.compCM.
+Abbreviation adjoint_NModule_ComMonoid := EquivCatComMonoidNModule.compMC.
 
 
 (* TODO: Those are full subcategories, devise some infrastructure to
@@ -1463,7 +1468,7 @@ HB.instance Definition _ :=
     (forget_NModules_to_Sets \O FreeNModule) eta eta_natural.
 
 Let eps_fun T (m : (FreeNModule \O forget_NModules_to_Sets) T) : T :=
-      \sum_(i <- m : {mset _}) i.
+      \sum_(i <- (m : {mset _})) i.
 Fact eps_fun_nmod_morphism T : nmod_morphism (@eps_fun T).
 Proof.
 rewrite /eps_fun; split => [|/= s t]; first by rewrite big_mset0.
@@ -1500,7 +1505,7 @@ Definition adjoint : FreeNModule -| forget_NModules_to_Sets :=
 
 End Adjoint.
 End FreeNModuleAdjoint.
-Notation adjoint_FreeNModule_forget_to_Sets := FreeNModuleAdjoint.adjoint.
+Abbreviation adjoint_FreeNModule_forget_to_Sets := FreeNModuleAdjoint.adjoint.
 
 
 Section UniversalProperty.
@@ -1551,7 +1556,8 @@ Qed.
 
 End FreeComMonoidTheory.
 
-#[local] Notation nmodSet := (forget_NModules_to_Sets \O NModule_of_ComMonoid).
+#[local] Abbreviation nmodSet :=
+  (forget_NModules_to_Sets \O NModule_of_ComMonoid).
 
 Module FreeComMonoidAdjoint.
 Section FixForgetNmodSet.
@@ -1613,7 +1619,8 @@ Definition adjoint :
        (adj_comp adjoint_FreeNModule_forget_to_Sets adjoint_ComMonoid_NModule).
 
 End FreeComMonoidAdjoint.
-Notation adjoint_FreeComMonoid_forget_to_Sets := FreeComMonoidAdjoint.adjoint.
+Abbreviation adjoint_FreeComMonoid_forget_to_Sets :=
+  FreeComMonoidAdjoint.adjoint.
 
 
 Section UniversalProperty.
@@ -1674,7 +1681,7 @@ Proof. by rewrite /freelmod_mor finsupp_fm1 /= big_seq_fset1 fm1E eqxx. Qed.
 Fact freelmod_mor_linear : linear freelmod_mor.
 Proof.
 rewrite /freelmod_mor => c /= m n; rewrite scaler_sumr /=.
-rewrite -!(finsupp_widen _ (S := finsupp m `|` finsupp n)%fset) /=.
+rewrite -!(finsupp_widen _ (S := (finsupp m `|` finsupp n)%fset)) /=.
 - rewrite -big_split /=; apply: eq_bigr => x _.
   apply/fsfunP => y; rewrite !fmD !scalefmE !fm1E.
   by case: eqP => // _; rewrite addr0 mulr0.
@@ -1740,8 +1747,8 @@ Section Adjoint.
 
 Variable R : nzRingType.
 Implicit Types (a : Sets) (T : LModules R).
-Local Notation fm := (@FreeLModule R).
-Local Notation forgetf := (forget_LModules_to_Sets R).
+Local Abbreviation fm := (@FreeLModule R).
+Local Abbreviation forgetf := (forget_LModules_to_Sets R).
 Definition eta_fun a (x : a) : {freelmod R[a]} := [fm / x |-> 1].
 Definition eta : FId ~~> forgetf \o fm := eta_fun.
 Fact eta_natural : naturality FId (forgetf \o fm) eta.
@@ -1754,7 +1761,7 @@ Definition eps_fun T (m : (fm \o forgetf) T) : T :=
 Fact eps_fun_linear T : linear (@eps_fun T).
 Proof.
 rewrite /eps_fun => c s t; rewrite scaler_sumr.
-rewrite -!(finsupp_widen _ (S := finsupp s `|` finsupp t)%fset) /=.
+rewrite -!(finsupp_widen _ (S := (finsupp s `|` finsupp t)%fset)) /=.
 - rewrite -big_split /=; apply: eq_bigr => x _.
   by rewrite fmD scalefmE scalerDl scalerA.
 - by move=> i /[!memNfinsupp] /eqP ->; rewrite scale0r.
@@ -1801,7 +1808,7 @@ Definition adjoint : FreeLModule R -| forget_LModules_to_Sets R :=
 
 End Adjoint.
 End FreeLModuleAdjoint.
-Notation adjoint_FreeLModule_forget_to_Sets := FreeLModuleAdjoint.adjoint.
+Abbreviation adjoint_FreeLModule_forget_to_Sets := FreeLModuleAdjoint.adjoint.
 
 Section UniversalProperty.
 
@@ -1841,7 +1848,7 @@ Qed.
 Fact homRing_FreeLModule_is_zmod_morphism : zmod_morphism homRing_FreeLModule.
 Proof.
 rewrite /homRing_FreeLModule => /= x y.
-rewrite -!(finsupp_widen _ (S := finsupp x `|` finsupp y)%fset) /=.
+rewrite -!(finsupp_widen _ (S := (finsupp x `|` finsupp y)%fset)) /=.
 - rewrite -sumrB; apply: eq_bigr => {}a _.
   apply/fsfunP => b; rewrite fmD !fmB !fm1E.
   by case: eqP => // _; rewrite ?subr0 // fmN rmorphB.
@@ -1903,7 +1910,7 @@ Qed.
 
 Variables (f : {rmorphism R -> S}) (g : {rmorphism S -> T}).
 
-#[local] Notation comp :=
+#[local] Abbreviation comp :=
   (homRing_FreeLModule g (E := E) \@ homRing_FreeLModule f (E := E)).
 
 Let comp := homRing_FreeLModule g (E := E) \@ homRing_FreeLModule f (E := E).
@@ -1969,11 +1976,12 @@ Definition functorCom : {functor ComSemiRings -> ComMonoids} :=
 
 End ForgetSemiRings_to_Monoids.
 
-Notation forget_SemiRings_to_Monoids := ForgetSemiRings_to_Monoids.functor.
+Abbreviation forget_SemiRings_to_Monoids :=
+  ForgetSemiRings_to_Monoids.functor.
 Lemma forget_SemiRings_to_MonoidsE a b (f : {hom[SemiRings] a -> b}) :
   forget_SemiRings_to_Monoids # f = multMon_mor f :> (_ -> _).
 Proof. by []. Qed.
-Notation forget_ComSemiRings_to_ComMonoids :=
+Abbreviation forget_ComSemiRings_to_ComMonoids :=
   ForgetSemiRings_to_Monoids.functorCom.
 Lemma forget_ComSemiRings_to_ComMonoidsE a b (f : {hom[ComSemiRings] a -> b}) :
   forget_ComSemiRings_to_ComMonoids # f =
@@ -1982,7 +1990,8 @@ Proof. by []. Qed.
 
 
 (** Fix the non HB forgetful inheritance SemiRings -> Monoids *)
-Local Notation multSet :=  (* Multiplicative forgetful Sets of a SemiRings *)
+(* Multiplicative forgetful Sets of a SemiRings *)
+Local Abbreviation multSet :=
   (forget_Monoids_to_Sets \O forget_SemiRings_to_Monoids).
 
 Section FixForgetMultMon.
@@ -2357,8 +2366,8 @@ Section Adjoint.
 Variable R : ComRings.
 Implicit Types (M : Monoids) (A : Algebras R).
 
-Local Notation forgetf := (forget_Algebras_to_Monoids R).
-Local Notation fMA := (MonoidAlgebra R).
+Local Abbreviation forgetf := (forget_Algebras_to_Monoids R).
+Local Abbreviation fMA := (MonoidAlgebra R).
 
 Section def_ETA.
 Variable M : Monoids.
@@ -2401,7 +2410,7 @@ Fact eps_fun_linear : linear eps_fun.
 Proof.
 (* TODO : copypasted from eps_fun_linear / problem with \val due to not forgetful *)
 rewrite /eps_fun => r x y; rewrite scaler_sumr /=.
-rewrite -!(finsupp_widen _ (S := finsupp x `|` finsupp y)%fset) /=.
+rewrite -!(finsupp_widen _ (S := (finsupp x `|` finsupp y)%fset)) /=.
 rewrite -big_split /=; apply: eq_bigr => a _.
   by rewrite fmD scalefmE scalerDl scalerA.
 - by move=> i /[!memNfinsupp] /eqP ->; rewrite scale0r.
@@ -2468,7 +2477,8 @@ Definition adjoint : fMA -| forgetf := AdjointFunctors.mk triL triR.
 
 End Adjoint.
 End MonoidAlgebraAdjoint.
-Notation adjoint_MonoidAlgebra_forget_to_Monoids := MonoidAlgebraAdjoint.adjoint.
+Abbreviation adjoint_MonoidAlgebra_forget_to_Monoids :=
+  MonoidAlgebraAdjoint.adjoint.
 
 
 Section UniversalProperty.
@@ -2574,7 +2584,7 @@ Definition adjoint  : FreeAlgebra R -| forget_Algebras_to_Sets R :=
 
 End FixAdjunctionFreeAlgebra.
 End FreeAlgebraAdjoint.
-Notation adjoint_FreeAlgebra_forget_to_Sets := FreeAlgebraAdjoint.adjoint.
+Abbreviation adjoint_FreeAlgebra_forget_to_Sets := FreeAlgebraAdjoint.adjoint.
 
 
 Section UniversalProperty.
@@ -2729,8 +2739,8 @@ Section Adjoint.
 Variable R : ComRings.
 Implicit Types (M : ComMonoids) (A : ComAlgebras R).
 
-Local Notation forgetf := (forget_ComAlgebras_to_ComMonoids R).
-Local Notation fMA := (ComMonoidAlgebra R).
+Local Abbreviation forgetf := (forget_ComAlgebras_to_ComMonoids R).
+Local Abbreviation fMA := (ComMonoidAlgebra R).
 
 Section def_ETA.
 Variable M : ComMonoids.
@@ -2774,7 +2784,7 @@ Fact eps_fun_linear : linear eps_fun.
 Proof.
 (* TODO : copypasted from eps_fun_linear / problem with \val due to not forgetful *)
 rewrite /eps_fun => r x y; rewrite scaler_sumr /=.
-rewrite -!(finsupp_widen _ (S := finsupp x `|` finsupp y)%fset) /=.
+rewrite -!(finsupp_widen _ (S := (finsupp x `|` finsupp y)%fset)) /=.
 rewrite -big_split /=; apply: eq_bigr => a _.
   by rewrite fmD scalefmE scalerDl scalerA.
 - by move=> i /[!memNfinsupp] /eqP ->; rewrite scale0r.
@@ -2843,7 +2853,7 @@ Definition adjoint : fMA -| forgetf := AdjointFunctors.mk triL triR.
 
 End Adjoint.
 End ComMonoidAlgebraAdjoint.
-Notation adjoint_ComMonoidAlgebra_forget_to_ComMonoids :=
+Abbreviation adjoint_ComMonoidAlgebra_forget_to_ComMonoids :=
   ComMonoidAlgebraAdjoint.adjoint.
 
 
@@ -2880,7 +2890,8 @@ Definition homRing_ComMonoidAlgebra (R S : ComRings) (f : {rmorphism R -> S})
 
 
 (** Fix the non HB forgetful inheritance ComSemiRings -> ComMonoids *)
-Local Notation multCSet :=  (* Multiplicative forgetful Sets of a ComSemiRings *)
+(* Multiplicative forgetful Sets of a ComSemiRings *)
+Local Abbreviation multCSet :=
   (forget_ComMonoids_to_Sets \o forget_ComSemiRings_to_ComMonoids).
 
 Section FixForgetMultComMon.
@@ -3000,7 +3011,8 @@ Definition adjoint : FreeComAlgebra R -| forget_ComAlgebras_to_Sets R :=
 
 End FixAdjunctionFreeComAlgebra.
 End FreeComAlgebraAdjoint.
-Notation adjoint_FreeComAlgebra_forget_to_Sets := FreeComAlgebraAdjoint.adjoint.
+Abbreviation adjoint_FreeComAlgebra_forget_to_Sets :=
+  FreeComAlgebraAdjoint.adjoint.
 
 
 Section UniversalProperty.

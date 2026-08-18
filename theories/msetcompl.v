@@ -110,7 +110,7 @@ HB.instance Definition _ :=
   GRing.isNmodule.Build {freemod R[T]} addfmA addfmC add0fm.
 
 Definition fmeval_head (k : unit) x f := let: tt := k in f x.
-Local Notation fmeval x := (fmeval_head tt x).
+Local Abbreviation fmeval x := (fmeval_head tt x).
 
 Fact fmeval_is_nmod_morphism x : nmod_morphism (fmeval x).
 Proof.
@@ -176,7 +176,7 @@ Qed.
 HB.instance Definition _ :=
   GRing.Nmodule_isZmodule.Build {freemod R[T]} addNfm.
 
-Local Notation fmeval x := (fmeval_head tt x).
+Local Abbreviation fmeval x := (fmeval_head tt x).
 
 Lemma fmN f x : (- f) x = - (f x).
 Proof. exact: (raddfN (fmeval x)). Qed.
@@ -264,7 +264,7 @@ Lemma mset1E a b : [mset a] b = (a == b).
 Proof. by rewrite fsfunE /= in_fset1 eq_sym; case eqP. Qed.
 
 Definition mset_head h a A := let: tt := h in A a.
-Local Notation coefm a := (mset_head tt a).
+Local Abbreviation coefm a := (mset_head tt a).
 
 Fact coefm_is_nmod_morphism a : nmod_morphism (coefm a).
 Proof.

@@ -620,8 +620,8 @@ Section def.
 Import comps_notation.
 Variables (C D : category) (F G : {functor C -> D}).
 Variable (Iobj : forall c, F c = G c).
-Local Notation tc := (transport_codom (Iobj _)).
-Local Notation td := (transport_dom (esym (Iobj _))).
+Local Abbreviation tc := (transport_codom (Iobj _)).
+Local Abbreviation td := (transport_dom (esym (Iobj _))).
 Variable (Imor : forall a b (f : {hom a -> b}), tc (F # f) =m= td (G # f)).
 (* tc (F # f) and td (G # f) : {hom F a -> G b}) *)
 Definition f : F ~~> G := fun (c : C) => tc [hom idfun].
@@ -637,7 +637,7 @@ End def.
 
 Module Exports.
 Arguments n [C D] : simpl never.
-Notation NEq := n.
+Abbreviation NEq := n.
 Lemma NEqE C D F G Iobj Imor : @NEq C D F G Iobj Imor =
   (fun a => transport_codom (Iobj _) [hom idfun]) :> (_ ~~> _).
 Proof. by []. Qed.
@@ -1294,7 +1294,7 @@ rewrite [X in _ =m= X]bindA/=; apply: bind_ext_hom.
 by rewrite -!homcompA bindretf_fun.
 Qed.
 HB.instance Definition _ := isFunctor.Build C C M fmap_ext fmap_id fmap_o.
-Notation F := [the {functor _ -> _} of M].
+Abbreviation F := [the {functor _ -> _} of M].
 
 Let ret'_naturality : naturality FId F ret'.
 Proof. by move=> A B h; rewrite FIdf bindretf_fun. Qed.
@@ -1399,7 +1399,7 @@ Definition build (C D : category)
   Monad.Pack (Monad.Class (category_Monad_of_ret_join__to__category_isMonad A)).
 
 End _Monad_of_adjoint_functors.
-Notation Monad_of_adjoint_functors := _Monad_of_adjoint_functors.build.
+Abbreviation Monad_of_adjoint_functors := _Monad_of_adjoint_functors.build.
 (* TODO: Can we turn this into a factory? *)
 
 Lemma Monad_of_adjoint_functorsE (C D : category)

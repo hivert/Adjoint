@@ -75,7 +75,7 @@ End CanonicalCSR.
 
 Module Exports.
 HB.reexport Monoid_of_SemiRing.
-Notation multMon R := (multMon R).
+Abbreviation multMon R := (multMon R).
 
 Section Theory.
 
