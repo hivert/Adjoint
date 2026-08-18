@@ -64,7 +64,7 @@ Definition fm_delta (df : free_delta) :=
   let: FreeDelta i j := df in [fm x in [fset i]%fset => j] : {freemod R[T]}.
 
 End FreeModuleWith.
-Arguments fm_delta {R T%type} df%FUN_DELTA.
+Arguments fm_delta {R T%_type} df%_FUN_DELTA.
 
 Declare Scope free_delta_scope.
 Delimit Scope free_delta_scope with FREE_DELTA.
