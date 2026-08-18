@@ -606,23 +606,23 @@ Proof. by []. Qed.
 Section LAlgebras.
 
 Variable (R : nzRingType).
-Definition lalg_morphism (a b : lalgType R) (f : a -> b) : Prop:=
+Definition lalg_morphism (a b : nzLalgType R) (f : a -> b) : Prop:=
   linear f * monoid_morphism f.
-Fact idfun_is_lalg_morphism (a : lalgType R) :
+Fact idfun_is_lalg_morphism (a : nzLalgType R) :
   lalg_morphism (idfun : a -> a).
 Proof. by []. Qed.
-Fact comp_is_lalg_morphism (a b c : lalgType R) (f : a -> b) (g : b -> c) :
+Fact comp_is_lalg_morphism (a b c : nzLalgType R) (f : a -> b) (g : b -> c) :
   lalg_morphism f -> lalg_morphism g -> lalg_morphism (g \o f).
 Proof.
 move=> [fA fM] [gA gM]; split; first exact: comp_is_linear.
 by split => [|x y] /=; rewrite fM gM.
 Qed.
 HB.instance Definition _ :=
-  isCategory.Build (lalgType R) (fun T : lalgType R => T)
+  isCategory.Build (nzLalgType R) (fun T : nzLalgType R => T)
     (fun a b (f : a -> b) => lalg_morphism f)
     idfun_is_lalg_morphism comp_is_lalg_morphism.
 End LAlgebras.
-Definition LAlgebras (R : nzRingType) : category := lalgType R.
+Definition LAlgebras (R : nzRingType) : category := nzLalgType R.
 #[warning="-uniform-inheritance"]
 Coercion lrmorphism_of_LAlgebras R a b (f : {hom[LAlgebras R] a -> b}) :
   {lrmorphism a -> b} := HB.pack (Hom.sort f)
@@ -710,10 +710,10 @@ Proof. exact: (functor_ext (eq := fun=> _)). Qed.
 
 (** Full subcategory of LAlgebras *)
 HB.instance Definition _ (R : nzRingType) :=
-  isCategory.Build (algType R) (fun T : algType R => T)
+  isCategory.Build (nzAlgType R) (fun T : nzAlgType R => T)
     (@inhom (LAlgebras R)) (@idfun_inhom (LAlgebras R))
     (@funcomp_inhom (LAlgebras R)).
-Definition Algebras (R : nzRingType) : category := algType R.
+Definition Algebras (R : nzRingType) : category := nzAlgType R.
 
 Module ForgetAlgebras_to_LAlgebras.
 
@@ -756,10 +756,10 @@ Proof. by []. Qed.
 (* ComAlgebras *****************************************************)
 
 HB.instance Definition _ (R : nzRingType) :=
-  isCategory.Build (comAlgType R) (fun T : comAlgType R => T)
+  isCategory.Build (comNzAlgType R) (fun T : comNzAlgType R => T)
     (@inhom (Algebras R)) (@idfun_inhom (Algebras R))
     (@funcomp_inhom (Algebras R)).
-Definition ComAlgebras (R : nzRingType) : category := comAlgType R.
+Definition ComAlgebras (R : nzRingType) : category := comNzAlgType R.
 
 Module ForgetComAlgebras_to_Algebras.
 
@@ -2131,7 +2131,7 @@ by rewrite /GRing.mul /= fmcZE !mul_maccE [LHS]fmcZE mulrA.
 Qed.
 #[export]
 HB.instance Definition _ :=
-  GRing.Lmodule_isLalgebra.Build R {monalg R[M]} scaler_maAl.
+  GRing.LSemiModule_isLSemiAlgebra.Build R {monalg R[M]} scaler_maAl.
 
 End MonoidAlgebra.
 
@@ -2313,7 +2313,7 @@ rewrite -(fmE x) !mulr_suml !scaler_sumr; apply eq_bigr => b _.
 by rewrite !(mulmacE, fmcZE) mulrCA.
 Qed.
 HB.instance Definition _ (M : Monoids) :=
-  GRing.Lalgebra_isAlgebra.Build R {monalg R[M]} (@scaler_maAr M).
+  GRing.LSemiAlgebra_isSemiAlgebra.Build R {monalg R[M]} (@scaler_maAr M).
 
 Lemma monalgE (M : Monoids) (A : Algebras R)
   (f g : {hom[Algebras R] {monalg R[M]} -> A}) :
@@ -2672,7 +2672,7 @@ rewrite -(fmE x) mulr_suml mulr_sumr; apply eq_bigr => a _.
 by rewrite !mulmacE mulrC mulmC.
 Qed.
 HB.instance Definition _ :=
-  GRing.PzSemiRing_hasCommutativeMul.Build {monalg R[M]} mulma_comm.
+  GRing.SemiRing_hasCommutativeMul.Build {monalg R[M]} mulma_comm.
 
 End ComMonoidAlgebra.
 
