@@ -83,6 +83,9 @@ Reserved Notation "'{' 'isom' U '->' V '}'"
 Reserved Notation "'{' 'isom' '[' C ']' U '->' V '}'"
   (at level 0, U at level 98, V at level 99, format "{ 'isom' [ C ]  U  ->  V }").
 
+Reserved Notation "'{' 'functor' U '->' V '}'"
+  (at level 0, U at level 98, V at level 99, format "{ 'functor'  U  ->  V }").
+
 Declare Scope category_scope.
 Delimit Scope category_scope with category.
 Local Open Scope category_scope.
@@ -342,7 +345,7 @@ HB.mixin Record isFunctor (C D : category) (F : C -> D) := {
     functor_id_hom : FunctorLaws.id actm ;
     functor_comp_hom : FunctorLaws.comp actm
   }.
-HB.structure Definition Functor C D := {F of isFunctor C D F}.
+HB.structure Definition Functor (C D : category) := {F of isFunctor C D F}.
 
 Arguments functor_ext_hom {C D s}.
 
@@ -350,17 +353,17 @@ Definition functor_phant (C D : category) of phant (C -> D) := Functor.type C D.
 Arguments actm [C D] F [a b] f: rename.
 Arguments functor_ext_hom [C D] F [a b] f: rename.
 Notation "F # f" := (actm F f) : category_scope.
-Notation "{ 'functor' fCD }" := (functor_phant (Phant fCD))
-  (format "{ 'functor'  fCD }") : category_scope.
+Notation "{ 'functor' C '->' D }" := (Functor.type C D) : category_scope.
 
-Add Parametric Morphism (C D : category) (F : {functor C -> D}) (A B : C):
+
+Add Parametric Morphism C D (F : {functor C -> D}) (A B : C):
   (@actm C D F A B) with
     signature (@eq_morphism C A B) ==> (@eq_morphism D (F A) (F B))
       as functor_mor.
 Proof. exact: functor_ext_hom. Qed.
 
-Record eq_functor (C D : category)
-  (F : {functor C -> D}) (G : {functor C -> D}) : Prop := EqFunctor {
+Record eq_functor C D (F : {functor C -> D}) (G : {functor C -> D}) : Prop
+  := EqFunctor {
     pm : F =1 G;
     eq_transport : forall (A B : C) (f : {hom A  -> B}),
       transport_hom (pm A) (pm B) (F # f) =m= G # f
@@ -422,7 +425,7 @@ rewrite {}eq; move: (G # f) => {f}.
 by case:_/(pm B); case:_/(pm A).
 Qed.
 
-Add Parametric Relation : {functor C -> D} (@eq_functor C D)
+#[global] Add Parametric Relation : {functor C -> D} (@eq_functor C D)
     reflexivity proved by eq_functor_refl
     symmetry proved by  eq_functor_sym
     transitivity proved by eq_functor_trans
@@ -565,14 +568,13 @@ End functor_inv_hom.
 
 
 Notation "F ~~> G" := (forall a, {hom F a -> G a}) : category_scope.
-Definition naturality (C D : category) (F G : {functor C -> D}) (f : F ~~> G) :=
+Definition naturality C D (F G : {functor C -> D}) (f : F ~~> G) :=
   forall (a b : C) (h : {hom a -> b}), (G # h) \@ (f a) =m= (f b) \@ (F # h).
 Arguments naturality [C D].
-HB.mixin Record isNatural
-    (C D : category) (F G : {functor C -> D}) (f : F ~~> G) :=
+HB.mixin Record isNatural C D (F G : {functor C -> D}) (f : F ~~> G) :=
   { natural : naturality F G f }.
 #[short(type=nattrans)]
-HB.structure Definition Natural (C D : category) (F G : {functor C -> D}) :=
+HB.structure Definition Natural C D (F G : {functor C -> D}) :=
   { f of isNatural C D F G f }.
 Arguments natural [C D F G] phi : rename.
 Notation "F ~> G" := (nattrans F G) : category_scope.
@@ -612,6 +614,7 @@ Notation "p =%= q" := (eq_nattrans p q).
 Section id_natural_transformation.
 
 Variables (C D : category) (F : {functor C -> D}).
+
 Definition unnattrans_id := fun (a : C) => (idhom : {hom F a -> F a}).
 Fact natural_id : naturality _ _ unnattrans_id.
 Proof. by move=> a b f; rewrite /unnattrans_id hom_Idcomp hom_compId. Qed.
@@ -619,6 +622,7 @@ HB.instance Definition _ := isNatural.Build C D F F unnattrans_id natural_id.
 Definition NId : F ~> F := [the _ ~> _ of unnattrans_id].
 Lemma NIdE : NId = (fun a => idhom) :> (_ ~~> _).
 Proof. by []. Qed.
+
 End id_natural_transformation.
 
 
@@ -658,7 +662,7 @@ Notation "[ 'NEq' F , G ]" :=
 
 
 (* Inverse of a natural isomorphism *)
-Lemma natural_inv (C D : category) (F G : {functor C -> D})
+Lemma natural_inv C D (F G : {functor C -> D})
   (T : forall a, {isom F a -> G a}) :
   naturality F G T -> naturality G F (fun a => inv_hom (T a)).
 Proof.
@@ -679,8 +683,7 @@ Fact natural_vcomp : naturality _ _ vcomp.
 Proof.
 by rewrite /vcomp => A B h; rewrite -homcompA natural !homcompA natural.
 Qed.
-HB.instance Definition _ := isNatural.Build C D F H
-  vcomp natural_vcomp.
+HB.instance Definition _ := isNatural.Build C D F H vcomp natural_vcomp.
 Definition VComp : F ~> H := [the F ~> H of vcomp].
 
 End vertical_composition.
@@ -723,7 +726,7 @@ HB.instance Definition _ := isNatural.Build C E (F' \O F) (G' \O G)
 Definition HComp : F' \O F ~> G' \O G := [the _ ~> _ of hcomp].
 
 End horizontal_composition.
-Notation "f \h g" := (locked (HComp g f)).
+Notation "f \h g" := (HComp g f).
 
 
 Section hcomp_extensionality_lemmas.
@@ -754,6 +757,8 @@ Lemma HCompId c : (t \h NId F) c =m= t (F c).
 Proof. by rewrite HCompE NIdE functor_id hom_compId. Qed.
 Lemma HIdComp c : (NId G' \h s) c =m= G' # s c.
 Proof. by rewrite HCompE NIdE hom_Idcomp. Qed.
+(* The following cannot be stated as an equality of natural transformation *)
+(* because the composition of functor is not associative upto conversion.  *)
 Lemma HCompA c : ((u \h t) \h s) c =m= (u \h (t \h s)) c.
 Proof. by rewrite !HCompE !functor_o !homcompA. Qed.
 
@@ -789,6 +794,7 @@ Qed.
 
 End hcomp_lemmas.
 
+
 (* Category equivalence *)
 Record equivalence_category (C D : category)
   (F : {functor C -> D}) (G : {functor D -> C}) := EquivalenceCategory {
@@ -821,6 +827,15 @@ Definition eqFGId_trans : (F \O G) ~> FId := eqFGId_map.
 Definition eqGFId_trans : (G \O F) ~> FId := eqGFId_map.
 Definition eqIdFG_trans : FId ~> (F \O G) := eqIdFG_map.
 Definition eqIdGF_trans : FId ~> (G \O F) := eqIdGF_map.
+
+Lemma eqIdFG_transK : eqFGId_trans \v eqIdFG_trans =%= NId FId.
+Proof. by move=> X; rewrite VCompE isom_invK. Qed.
+Lemma eqFGId_transK : eqIdFG_trans \v eqFGId_trans =%= NId (F \O G).
+Proof. by move=> X; rewrite VCompE isomK. Qed.
+Lemma eqIdGF_transK : eqGFId_trans \v eqIdGF_trans =%= NId FId.
+Proof. by move=> X; rewrite VCompE isom_invK. Qed.
+Lemma eqGFId_transK : eqIdGF_trans \v eqGFId_trans =%= NId (G \O F).
+Proof. by move=> X; rewrite VCompE isomK. Qed.
 
 End equiv_cat_interface.
 
@@ -1128,8 +1143,8 @@ Section adjNatIsom.
 
 Variables (C D : category) (F : {functor C -> D}) (G G' : {functor D -> C}).
 Variables (GG' : G ~> G') (G'G : G' ~> G).
-Hypothesis GG'K : forall d, cancel (GG' d) (G'G d).
-Hypothesis G'GK : forall d, cancel (G'G d) (GG' d).
+Hypothesis GG'K : forall d, (G'G d) \@ (GG' d) =m= idhom.
+Hypothesis G'GK : forall d, (GG' d) \@ (G'G d) =m= idhom.
 Hypothesis adj : F -| G.
 
 Definition eps := (AdjointFunctors.eps adj) \v (NId F \h G'G).
@@ -1142,10 +1157,7 @@ have:= AdjointFunctors.triL adj.
 move: (AdjointFunctors.eps adj) => eps.
 move: (AdjointFunctors.eta adj) => eta <-.
 rewrite !VCompE homcompA HIdComp /= -functor_o.
-rewrite HCompId -homcompA.
-(* TODO: point-free proof ? *)
-have -> : G'G (F A) \@ GG' (F A) =m= idhom.
-  by move=> x /=; rewrite homcompE idhomE /= GG'K.
+rewrite HCompId -homcompA GG'K.
 by rewrite functor_o functor_id hom_Idcomp.
 Qed.
 
@@ -1158,9 +1170,7 @@ move: (AdjointFunctors.eta adj) => eta triR.
 rewrite !(HIdComp, HCompId, VCompE) /= functor_o !homcompA.
 rewrite (natural_head GG' (F (G' A))) -FCompE (natural eta) FIdf.
 rewrite (natural_head GG') -(homcompA (G # _)) triR.
-(* TODO: point-free proof ? *)
-rewrite hom_Idcomp => x /=.
-by rewrite homcompE idhomE /= G'GK.
+by rewrite hom_Idcomp G'GK.
 Qed.
 
 End adjNatIsom.
@@ -1170,8 +1180,8 @@ Section adj_nat.
 
 Variables (C D : category) (F : {functor C -> D}) (G G' : {functor D -> C}).
 Variables (GG' : G ~> G') (G'G : G' ~> G).
-Hypothesis GG'K : forall d, cancel (GG' d) (G'G d).
-Hypothesis G'GK : forall d, cancel (G'G d) (GG' d).
+Hypothesis GG'K : forall d, (G'G d) \@ (GG' d) =m= idhom.
+Hypothesis G'GK : forall d, (GG' d) \@ (G'G d) =m= idhom.
 Hypothesis adj : F -| G.
 
 Definition adj_natisomR : F -| G' :=
@@ -1429,7 +1439,8 @@ by rewrite -(functor_o G) triL functor_id.
 Qed.
 
 HB.instance Definition _ :=
-  Monad_of_ret_join.Build C (G \o F) join_left_unit join_right_unit join_associativity.
+  Monad_of_ret_join.Build C (G \o F)
+    join_left_unit join_right_unit join_associativity.
 
 End def.
 
