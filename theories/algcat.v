@@ -1263,21 +1263,14 @@ Definition univmap_FreeComMonoid := AdjointFunctors.hom_inv Adj f.
 Lemma univmap_FreeComMonoidP a :
   univmap_FreeComMonoid (cmon_gen a) = f a.
 Proof.
-rewrite -[RHS](AdjointFunctors.hom_invK Adj _ _ f a) /=; congr (_ _).
-(* TODO: I'm reproving some cancellation here *)
-by rewrite !VCompE /= /comphom /= !HCompId /= !HIdComp.
+by rewrite -[RHS](AdjointFunctors.hom_invK Adj _ _ f a).
 Qed.
 
 Lemma univmap_FreeComMonoid_uniq (g : {hom[ComMonoids] {freecmon A} -> M}) :
   (forall a : A, g (cmon_gen a) = f a) -> g =m= univmap_FreeComMonoid.
 Proof.
 move=> eq; apply: (AdjointFunctors.hom_iso_inj Adj).
-move=> a; rewrite AdjointFunctors.hom_invK -[RHS]eq.
-(* TODO: I'm reproving some cancellation here *)
-rewrite /AdjointFunctors.hom_iso /= homcompE /= forget_to_SetsE /=.
-congr (g _).
-rewrite VCompE /= /comphom /= !homcompE /= !HCompId /=.
-by rewrite VCompE /= /comphom /= !homcompE /= !HCompId /= !HIdComp /=.
+by move=> a; rewrite AdjointFunctors.hom_invK -[RHS]eq.
 Qed.
 
 End UniversalProperty.
@@ -2195,16 +2188,21 @@ Definition transf_multmon_to_Algebra : forgetMult ~> forget_to_Sets (Algebras R)
 
 Lemma transf_Algebra_to_multmonE A :
   transf_Algebra_to_multmon A =m= @transf_to_multmon A.
-Proof. by move=> a; rewrite /= !HCompId. Qed.
+Proof. by []. Qed.
 Lemma transf_multmon_to_AlgebraE A :
   transf_multmon_to_Algebra A =m= @transf_from_multmon A.
-Proof. by move=> a; rewrite /= !HCompId. Qed.
+Proof. by []. Qed.
 Lemma transf_Algebra_to_multmonK A :
   cancel (transf_Algebra_to_multmon A) (transf_multmon_to_Algebra A).
-Proof. by move=> a; rewrite /= !HCompId /= [LHS]transf_to_multmonK. Qed.
+Proof. by []. Qed.
 Lemma transf_multmon_to_AlgebraK A :
   cancel (transf_multmon_to_Algebra A) (transf_Algebra_to_multmon A).
-Proof. by move=> a; rewrite /= !HCompId /= [LHS]transf_from_multmonK. Qed.
+Proof.
+move=> a /=; rewrite !VCompE /= /NEq.f /=.
+rewrite !hom_compId !hom_Idcomp !HCompE !NIdE.
+rewrite !homcompE /= !functor_id /= !idhomE /=.
+by rewrite [LHS]transf_from_multmonK.
+Qed.
 
 Definition adjoint : FreeAlgebra R -| forget_to_Sets (Algebras R) :=
   adj_natisomR (F := FreeAlgebra R)
@@ -2232,21 +2230,14 @@ Lemma univmap_FreeAlgebraP i : univmap_FreeAlgebra (falg_gen i) = f i.
 Proof.
 rewrite -[RHS](AdjointFunctors.hom_invK Adj _ _ f i) /=.
 rewrite /univmap_FreeAlgebra /=.
-rewrite [in RHS]/AdjointFunctors.hom_iso [RHS]homcompE /=.
-rewrite forget_to_SetsE; congr (_ _).
-rewrite 2!VCompE /= /comphom /= homappE /=.
-by rewrite !HCompId /= !HIdComp /=.
+by rewrite [in RHS]/AdjointFunctors.hom_iso [RHS]homcompE /=.
 Qed.
 
 Lemma univmap_FreeAlgebra_uniq (g : {hom[Algebras R] {freealg R[E]} -> A}) :
   (forall e : E, g (falg_gen e) = f e) -> g =m= univmap_FreeAlgebra.
 Proof.
 move=> eq; apply: (AdjointFunctors.hom_iso_inj Adj).
-move=> e; rewrite AdjointFunctors.hom_invK -[RHS]eq.
-rewrite [in LHS]/AdjointFunctors.hom_iso /=.
-rewrite forget_to_SetsE.
-rewrite 2!VCompE /= /comphom /= homappE /=.
-by rewrite !HCompId /= !HIdComp /=.
+by move=> e; rewrite AdjointFunctors.hom_invK -[RHS]eq.
 Qed.
 
 End UniversalProperty.
@@ -2619,16 +2610,21 @@ Definition transf_multcmon_to_ComAlgebra :
 
 Lemma transf_ComAlgebra_to_multcmonE A :
   transf_ComAlgebra_to_multcmon A =m= @transf_to_multcmon A.
-Proof. by move=> a; rewrite /= !HCompId. Qed.
+Proof. by []. Qed.
 Lemma transf_multcmon_to_ComAlgebraE A :
   transf_multcmon_to_ComAlgebra A =m= @transf_from_multcmon A.
-Proof. by move=> a; rewrite /= !HCompId. Qed.
+Proof. by []. Qed.
 Lemma transf_ComAlgebra_to_multcmonK A :
   cancel (transf_ComAlgebra_to_multcmon A) (transf_multcmon_to_ComAlgebra A).
-Proof. by move=> a; rewrite /= !HCompId /= [LHS]transf_to_multcmonK. Qed.
+Proof. by []. Qed.
 Lemma transf_multcmon_to_ComAlgebraK A :
   cancel (transf_multcmon_to_ComAlgebra A) (transf_ComAlgebra_to_multcmon A).
-Proof. by move=> a; rewrite /= !HCompId /= [LHS]transf_from_multcmonK. Qed.
+Proof.
+move=> a /=; rewrite !VCompE /= /NEq.f /=.
+rewrite !hom_compId !hom_Idcomp !HCompE !NIdE.
+rewrite !homcompE /= !functor_id /= !idhomE /=.
+by rewrite [LHS]transf_from_multmonK.
+Qed.
 
 Definition adjoint : FreeComAlgebra R -| forget_to_Sets (ComAlgebras R) :=
   adj_natisomR (F := FreeComAlgebra R)
@@ -2655,27 +2651,16 @@ Definition univmap_FreeComAlgebra :
   {hom[ComAlgebras R] {freecalg R[E]} -> A} := AdjointFunctors.hom_inv Adj f.
 
 Lemma eta_FreeComAlgebraE i : AdjointFunctors.eta Adj E i = fcalg_gen R i.
-Proof.
-rewrite /= VCompE /comphom /= !HCompId.
-rewrite homappE /= /transf_from_multcmon /transf_from_multcmon_fun /=.
-rewrite VCompE /comphom /= !HCompId !HIdComp /=.
-rewrite /fcalg_gen /cmon_gen /=.
-by rewrite !VCompE /comphom /= !HCompId !HIdComp.
-Qed.
+Proof. by rewrite !VCompE /comphom /= !HCompId !HIdComp. Qed.
 
 Lemma univmap_FreeComAlgebraP i : univmap_FreeComAlgebra (fcalg_gen R i) = f i.
-Proof.
-rewrite -[RHS](AdjointFunctors.hom_invK Adj _ _ f i) /=; congr (_ _).
-by rewrite -eta_FreeComAlgebraE.
-Qed.
+Proof. by rewrite -[RHS](AdjointFunctors.hom_invK Adj _ _ f i) /=. Qed.
 
 Lemma univmap_FreeComAlgebra_uniq (g : {hom[ComAlgebras R] {freecalg R[E]} -> A}) :
   (forall e : E, g (fcalg_gen R e) = f e) -> g =m= univmap_FreeComAlgebra.
 Proof.
 move=> eq; apply: (AdjointFunctors.hom_iso_inj Adj).
-move=> e; rewrite AdjointFunctors.hom_invK -[RHS]eq.
-rewrite /AdjointFunctors.hom_iso forget_to_SetsE.
-by rewrite homcompE -eta_FreeComAlgebraE.
+by move=> e; rewrite AdjointFunctors.hom_invK -[RHS]eq.
 Qed.
 
 End UniversalProperty.

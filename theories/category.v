@@ -880,18 +880,16 @@ Proof.
 (* TODO: point-free proof ? *)
 move=> x /=; rewrite /fun_eqFGId /fun_eqIdFG.
 repeat rewrite /vcomp /= ?homcompE.
-rewrite /NEq.f !idhomE /= !HCompId !HIdComp.
-rewrite (homK (eqFGId eq' e)) -functor_inv_homE.
-by rewrite homK.
+rewrite /NEq.f !idhomE /= /unnattrans_id /=.
+by rewrite !functor_id !idhomE /= homK -functor_inv_homE homK.
 Qed.
 Fact fun_eqIdFGK : cancel fun_eqIdFG fun_eqFGId.
 Proof.
 (* TODO: point-free proof ? *)
 move=> x /=; rewrite /fun_eqFGId /fun_eqIdFG.
 repeat rewrite /vcomp /= ?homcompE.
-rewrite /NEq.f !idhomE /= !HCompId !HIdComp.
-rewrite -functor_inv_homE (inv_homK (H # eqFGId eq (I e))).
-by rewrite inv_homK.
+rewrite /NEq.f !idhomE /= /unnattrans_id /=.
+by rewrite !functor_id !idhomE /= !inv_homK.
 Qed.
 #[local, warning="-HB.non-forgetful-inheritance"]
 HB.instance Definition _ :=
@@ -922,18 +920,16 @@ Proof.
 (* TODO: point-free proof ? *)
 move=> x /=; rewrite /fun_eqGFId /fun_eqIdGF.
 repeat rewrite /vcomp /= ?homcompE.
-rewrite /NEq.f !idhomE /= !HCompId !HIdComp.
-rewrite (homK (eqGFId eq c)) -functor_inv_homE.
-by rewrite homK.
+rewrite /NEq.f !idhomE /= /unnattrans_id /=.
+by rewrite !functor_id !idhomE /= homK -functor_inv_homE homK.
 Qed.
 Fact fun_eqIdGFK : cancel fun_eqIdGF fun_eqGFId.
 Proof.
 (* TODO: point-free proof ? *)
 move=> x /=; rewrite /fun_eqGFId /fun_eqIdGF.
 repeat rewrite /vcomp /= ?homcompE.
-rewrite /NEq.f !idhomE /= !HCompId !HIdComp.
-rewrite -functor_inv_homE (inv_homK (G # eqGFId eq' (F c))).
-by rewrite inv_homK.
+rewrite /NEq.f !idhomE /= /unnattrans_id /=.
+by rewrite !functor_id !idhomE /= !inv_homK.
 Qed.
 #[local, warning="-HB.non-forgetful-inheritance"]
 HB.instance Definition _ :=
@@ -1076,8 +1072,9 @@ Lemma EtaE a : Eta a =m= G0 # (eta1 (F0 a)) \@ (eta0 a).
 Proof.
 rewrite /Eta => x.
 repeat rewrite /vcomp /= ?homcompE.
-by rewrite /NEq.f !idhomE /= !HCompId !HIdComp.
- Qed.
+rewrite /NEq.f !idhomE /= /unnattrans_id /=.
+by rewrite !functor_id !idhomE /=.
+Qed.
 
 Definition Eps : F \O G ~> FId :=
   (eps1)
@@ -1089,7 +1086,8 @@ Lemma EpsE a : Eps a =m= (eps1 _) \@ F1 # (eps0 (G1 a)).
 Proof.
 rewrite /Eta => x.
 repeat rewrite /vcomp /= ?homcompE.
-by rewrite /NEq.f !idhomE /= !HCompId !HIdComp.
+rewrite /NEq.f !idhomE /= /unnattrans_id /=.
+by rewrite !functor_id !idhomE /=.
 Qed.
 
 Lemma triL : TriangularLaws.left Eta Eps.
